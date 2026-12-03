@@ -1,6 +1,6 @@
 # Agentic Frameworks and Skills
 
-## Connecting these skills to Improvado MCP
+## Improvado MCP: marketing analytics for AI agents
 
 > **Looking for the Improvado MCP server?** Setup guide, one-click install buttons (Cursor, VS Code), the Claude Code plugin, the Gemini CLI extension and the MCP Registry entry live in the official repository: **[github.com/tekliner/improvado-mcp](https://github.com/tekliner/improvado-mcp)**. Official documentation: [Improvado MCP](https://improvado.io/docs-section-topic/improvado-mcp).
 
