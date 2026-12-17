@@ -87,7 +87,7 @@ Write/Edit to non-client folder blocked
 
 ## API Endpoint
 
-POST /ai-assistant-backend/api/notebook/v4/run
+POST /ai-assistant-backend/api/recipe/v4/run
 
 Updates cell content and immediately executes it.
 
@@ -200,7 +200,7 @@ python3 .claude/skills/notebook-editor/notebook_client.py run-from-file \
 This will:
 - Read the cell from file (using database_schema for path resolution)
 - Convert content to JSON string (if object)
-- POST to /api/notebook/v4/run with `content`, `notebook_id`, `cell_id`, `cell_type`, and `context`
+- POST to /api/recipe/v4/run with `content`, `notebook_id`, `cell_id`, `cell_type`, and `context`
 - Return a `stream_id` (results are delivered via SSE)
 
 **💡 Tip:** Running a cell automatically triggers all downstream cells to re-run as well. So to run the entire recipe end-to-end, you only need to run the **first cell** and then wait for all cells to complete. Use `list` afterwards to check results across all cells.
