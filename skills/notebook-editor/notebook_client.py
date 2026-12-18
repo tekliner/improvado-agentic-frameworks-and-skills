@@ -141,7 +141,7 @@ def cmd_list(args):
     notebook_id = args.notebook_id
 
     print(f"🌐 Fetching notebook {notebook_id}...", file=sys.stderr)
-    data = fetch_notebook_api(f'/api/notebook/v3/{notebook_id}/runs?last_cell_run_data_only=true')
+    data = fetch_notebook_api(f'/api/recipe/v3/{notebook_id}/runs?last_cell_run_data_only=true')
 
     # V3 API returns cells as dictionary with cell_id keys
     cells_dict = data.get('cells', {})
@@ -235,7 +235,7 @@ def cmd_run_from_file(args):
 
     print(f"🚀 Running cell {cell_id} in notebook {notebook_id}...", file=sys.stderr)
 
-    result = fetch_notebook_api('/api/notebook/v4/run', method='POST', data=payload)
+    result = fetch_notebook_api('/api/recipe/v4/run', method='POST', data=payload)
 
     print(json.dumps(result, indent=2, ensure_ascii=False))
     print("✅ Cell executed successfully", file=sys.stderr)
@@ -248,8 +248,7 @@ def cmd_get_cell(args):
     save_to_file = args.save_to_file
     database_schema = args.database_schema
 
-    # GET /api/notebook/v3/{notebook_id}/cells/{cell_id}
-    data = fetch_notebook_api(f'/api/notebook/v3/{notebook_id}/cells/{cell_id}')
+    data = fetch_notebook_api(f'/api/recipe/v3/{notebook_id}/cells/{cell_id}')
 
     # V3 API returns content as JSON string, parse it to object
     if 'content' in data and isinstance(data['content'], str):
@@ -374,7 +373,7 @@ def cmd_insert_cell(args):
     print(f"📌 Inserting cell after {payload['previous_cell_id']} in notebook {notebook_id}...", file=sys.stderr)
     print(f"   Updating {len(cells_to_update)} downstream cell(s)", file=sys.stderr)
 
-    result = fetch_notebook_api(f'/api/notebook/v3/{notebook_id}/cells/insert', method='POST', data=payload)
+    result = fetch_notebook_api(f'/api/recipe/v3/{notebook_id}/cells/insert', method='POST', data=payload)
 
     print(json.dumps(result, indent=2, ensure_ascii=False))
     print("✅ Cell inserted successfully", file=sys.stderr)
@@ -387,7 +386,7 @@ def cmd_delete_cell(args):
 
     print(f"🗑️  Deleting cell {cell_id} from notebook {notebook_id}...", file=sys.stderr)
 
-    result = fetch_notebook_api(f'/api/notebook/v3/{notebook_id}/cells/{cell_id}', method='DELETE')
+    result = fetch_notebook_api(f'/api/recipe/v3/{notebook_id}/cells/delete', method='POST', data={'cell_id': cell_id})
 
     print(json.dumps(result if result else {"status": "deleted"}, indent=2, ensure_ascii=False))
     print(f"✅ Cell {cell_id} deleted successfully", file=sys.stderr)
@@ -425,7 +424,7 @@ def cmd_create_cell(args):
 
     print(f"🆕 Creating new cell in notebook {notebook_id}...", file=sys.stderr)
 
-    result = fetch_notebook_api(f'/api/notebook/v3/{notebook_id}/cells', method='POST', data=payload)
+    result = fetch_notebook_api(f'/api/recipe/v3/{notebook_id}/cells', method='POST', data=payload)
 
     print(json.dumps(result, indent=2, ensure_ascii=False))
     print("✅ Cell created successfully", file=sys.stderr)
